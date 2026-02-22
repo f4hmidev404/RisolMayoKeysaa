@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Risoles Mayo Lumer by Keysa</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#ffffff;
+--card:#f3f3f3;
+--text:#111;
+--muted:#555;
+--accent:linear-gradient(135deg,#ffb703,#ff7a18);
+}
+
+body.dark{
+--bg:#090912;
+--card:rgba(255,255,255,.06);
+--text:#fff;
+--muted:rgba(255,255,255,.7);
+--accent:linear-gradient(135deg,#7c7cff,#ff7cff);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+transition:.4s;
+}
+
+header{
+position:fixed;
+top:0;
+left:0;
+right:0;
+padding:14px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+backdrop-filter:blur(16px);
+background:rgba(255,255,255,.7);
+z-index:999;
+transition:.4s;
+}
+
+body.dark header{background:rgba(0,0,0,.65)}
+
+header h1{
+font-size:15px;
+font-weight:600;
+margin:0;
+white-space:nowrap;
+}
+
+.cursor{
+display:inline-block;
+margin-left:2px;
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+50%{opacity:0}
+}
+
+nav a{
+margin-left:14px;
+text-decoration:none;
+color:var(--text);
+font-size:14px;
+position:relative;
+}
+
+nav a::after{
+content:'';
+position:absolute;
+left:0;
+bottom:-5px;
+width:0;
+height:2px;
+background:var(--accent);
+transition:.3s;
+}
+
+nav a:hover::after{width:100%}
+
+.toggle{
+width:44px;
+height:22px;
+background:#ccc;
+border-radius:20px;
+cursor:pointer;
+position:relative;
+margin-left:12px;
+}
+
+.toggle span{
+width:18px;
+height:18px;
+background:#fff;
+border-radius:50%;
+position:absolute;
+top:2px;
+left:2px;
+transition:.3s;
+}
+
+body.dark .toggle span{left:24px}
+
+section{
+min-height:100vh;
+padding:120px 20px 70px;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+}
+
+.hero h2{
+font-size:clamp(30px,6vw,52px);
+background:var(--accent);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero-img{
+max-width:520px;
+border-radius:22px;
+overflow:hidden;
+margin-bottom:25px;
+box-shadow:0 25px 60px rgba(0,0,0,.35);
+animation:float 6s ease-in-out infinite;
+}
+
+.hero-img img{width:100%;display:block}
+
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-14px)}
+}
+
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+
+.btn{
+margin-top:18px;
+padding:14px 28px;
+border-radius:999px;
+border:none;
+font-weight:600;
+cursor:pointer;
+background:var(--accent);
+box-shadow:0 18px 40px rgba(0,0,0,.25);
+transition:.3s;
+}
+
+.btn:hover{transform:scale(1.08)}
+
+.ghost{
+background:transparent;
+border:2px solid #ccc;
+color:var(--text);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:18px;
+max-width:1100px;
+width:100%;
+}
+
+.card{
+background:var(--card);
+border-radius:18px;
+padding:20px;
+transition:.35s;
+backdrop-filter:blur(10px);
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.02);
+box-shadow:0 20px 45px rgba(0,0,0,.35);
+}
+
+.reveal{
+opacity:0;
+transform:translateY(50px);
+transition:1s cubic-bezier(.2,.6,.2,1);
+}
+
+.reveal.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.wa{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25d366;
+width:58px;
+height:58px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+box-shadow:0 10px 25px rgba(0,0,0,.35);
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}
+70%{box-shadow:0 0 0 15px rgba(37,211,102,0)}
+100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}
+}
+
+.wa img{width:30px}
+
+footer{opacity:.6;margin-top:40px;font-size:13px}
+
+.bg-blur{
+position:fixed;
+top:-150px;
+left:-150px;
+width:350px;
+height:350px;
+background:radial-gradient(circle,#ff7a18,transparent 70%);
+filter:blur(80px);
+z-index:-1;
+}
+
+.bg-blur.right{
+right:-150px;
+left:auto;
+background:radial-gradient(circle,#7c7cff,transparent 70%);
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-blur"></div>
+<div class="bg-blur right"></div>
+
+<header id="header">
+<h1><span id="typing"></span><span class="cursor">|</span></h1>
+<div style="display:flex;align-items:center;">
+<nav>
+<a href="#home">Home</a>
+<a href="#menu">Menu</a>
+<a href="#payment">Payment</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="toggle" id="toggle"><span></span></div>
+</div>
+</header>
+
+<section id="home" class="hero reveal">
+<div class="hero-img">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSUkP40v2Crujpvbo0UMrdE00whcB9uwbCfw&s"style="width: 400px;">
+</div>
+<h2>Risoles Mayo Lumer!</h2>
+<p>"Cemilan premium Lezat,Isian Mayo+Lumer Fresh, halal, dan bikin nagih!🤗"</p>
+<p>"Siap Antar/COD Dimanapun!🤩🥳"</p>
+<div class="hero-actions">
+<a href="#contact"><button class="btn">Order Sekarang</button></a>
+<a href="#menu"><button class="btn ghost">Lihat Menu</button></a>
+</div>
+</section>
+
+<section id="menu" class="reveal">
+<h2>Menu & Harga</h2>
+<div class="grid">
+<div class="card">
+<img src="https://img-global.cpcdn.com/recipes/c8e98c4f80f21913/1200x630cq80/photo.jpg" style="width: 500px;">
+<h3>Risoles Mayo Original</h3>
+<b>Rp2.500 / pcs</b>
+</div>
+</div>
+</section>
+
+<section id="payment" class="reveal">
+<h2>Metode Pembayaran</h2>
+
+<div class="card">
+<p>QRIS • Dana • GoPay</p>
+ <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzoajC94X7jH9tC9K1qJR-U6B7zD8HdOyJbQ&s"style="width: 270px;">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIazKz6u6OYEF1V9_g8LaaQDi5mN1ug1nfzA&s"style="width: 295px;">
+    <img src="data:image/png;base64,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">
+</section>
+
+<section id="contact" class="reveal">
+<h2>Order Via WhatsApp 👇🏻👇🏻👇🏻 </h2>
+<a href="https://wa.me/6289504070472?text=HaloKak%20saya%20mau%20beli%20risoles%20Mayo%20lumernya%20😁">
+<button class="btn">Chat WhatsApp</button>
+</a>
+<footer>© 2026 Risoles Mayo Lumer by Keysa Homemade</footer>
+</section>
+
+<a class="wa" href="https://wa.me/6289504070472?text=Halo Kak%20saya%20mau%20beli%20risoles%20Mayo%20lumernya%20😁">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+</a>
+
+<script>
+// DARK MODE
+const toggle=document.getElementById('toggle');
+toggle.onclick=()=>document.body.classList.toggle('dark');
+
+// TYPING EFFECT
+const text="Risoles Mayo Lumer by Keysa";
+let i=0;
+(function typing(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,70);
+}
+})();
+
+// REVEAL ANIMATION
+const obs=new IntersectionObserver(e=>{
+e.forEach(x=>x.isIntersecting&&x.target.classList.add("show"))
+},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
+
+// HEADER HIDE
+let last=0;
+window.addEventListener("scroll",()=>{
+let cur=scrollY;
+header.style.transform=cur>last&&cur>80?"translateY(-120%)":"translateY(0)";
+last=cur;
+});
+</script>
+
+</body>
+</html>
